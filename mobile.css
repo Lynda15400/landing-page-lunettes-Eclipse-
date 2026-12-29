@@ -1,0 +1,83 @@
+/* mobile.css : VERSION TÉLÉPHONE ET TABLETTE
+   Ce fichier ne change RIEN sur PC : tout est dans des @media (max-width: ...).
+   Il se charge APRÈS style.css (qui contient la version PC), donc il le complète. */
+
+:root { --hero-img: url("images/people.webp"); }   /* photo de l'introduction */
+.sticky-cta { display: none; }                      /* bouton du bas : caché sur PC */
+
+/* ===== 9 bis. TABLETTE + TÉLÉPHONE : la photo reste EN ARRIÈRE-PLAN et le texte est écrit dessus.
+   La photo est placée en HAUT (les visages avec lunettes restent visibles, sans gros zoom)
+   et le texte commence plus bas, sur le bas de la photo, avec un dégradé sombre pour rester lisible. ===== */
+@media (max-width: 900px) {
+  .hero {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(180deg, rgba(var(--bg-rgb),.7) 0%, rgba(var(--bg-rgb),.1) 12%, rgba(var(--bg-rgb),.3) 38%, rgba(var(--bg-rgb),.88) 52%, rgba(var(--bg-rgb),.96) 100%),
+      var(--hero-img);
+    background-size: 100% 100%, auto 440px;      /* la photo garde ses proportions : 440px de haut */
+    background-position: 0 0, 74% 70px;          /* cadrage sur les visages avec lunettes */
+    background-repeat: no-repeat;
+  }
+  .hero-grid { padding-top: 250px; }              /* le texte commence sur le bas de la photo */
+  .hero-text { padding-bottom: 48px; }
+}
+
+/* ===== 10. TÉLÉPHONE : tout est resserré et les boutons deviennent faciles à toucher ===== */
+@media (max-width: 720px) {
+  body { padding-bottom: 84px; }                 /* place pour le bouton collé en bas */
+  .container { padding-left: 20px; padding-right: 20px; }
+  h2, h2.big { font-size: 28px; line-height: 1.15; }
+  .intro { font-size: 16px; margin-bottom: 28px; }
+  .section { padding-top: 48px; padding-bottom: 48px; }
+  .final { padding-top: 56px; padding-bottom: 56px; }
+  .offers { padding: 48px 0; }
+  .glow { padding: 56px 0 64px; }
+  .product { width: calc(100% + 24px); max-width: none; margin: 20px -12px 8px; }
+  .trust { padding: 24px 0; }
+  .trust-row { gap: 12px; flex-direction: column; font-size: 15px; }
+
+  /* barre du haut : logo et bouton sur la même ligne */
+  .topbar { flex-wrap: nowrap; padding-top: 14px; padding-bottom: 14px; }
+  .topbar .btn { padding: 10px 16px; font-size: 14px; white-space: nowrap; }
+  .logo { font-size: 15px; }
+
+  /* introduction : voir le bloc "TABLETTE + TÉLÉPHONE" plus haut */
+  .hero-text { gap: 20px; }
+  .hero h1 { font-size: 34px; line-height: 1.1; }
+  .lead { font-size: 17px; }
+  .actions .btn { flex: 1 1 100%; text-align: center; }
+  .mascot { max-height: 320px; margin: 0 auto; }
+
+  .card { padding: 22px; }
+  .offer { padding: 24px; }
+  .price { font-size: 30px; }
+
+  /* bouton Commander collé en bas de l'écran */
+  .sticky-cta {
+    display: block; position: fixed; left: 16px; right: 16px; z-index: 20;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--gold); color: var(--bg); text-align: center; text-decoration: none;
+    font-weight: 700; font-size: 17px; padding: 16px; border-radius: 999px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.5);
+  }
+
+  /* page de commande */
+  .order-page { padding: 0 12px 40px; }
+  .order-card { border-radius: 18px; }
+  .row { flex-direction: column; }
+  .order-layout { grid-template-columns: minmax(0, 1fr); }
+  .order-aside { order: 2; }            /* le récapitulatif passe sous le formulaire */
+  .aside-glasses, .aside-logo, .aside-brand { display: none; }
+  .order-main { padding: 22px 18px; }
+  .order-main h1, .order-main h2 { font-size: 24px; }
+  body.order-body { padding-bottom: 0; }
+
+  /* trois boutons dans l'introduction : « Commander » en grand, les deux autres côte à côte */
+  .actions { gap: 12px; }
+  .actions .btn:first-child { flex: 1 1 100%; }
+  .actions .btn:not(:first-child) { flex: 1 1 calc(50% - 6px); padding: 14px 10px; font-size: 15px; }
+  .band { padding: 28px 0; }
+  .band-inner { gap: 12px; text-align: center; }
+  .band-title { font-size: 24px; }
+  body::before { background-size: auto 100%; background-position: 78% center; }   /* garde la constellation visible */
+}

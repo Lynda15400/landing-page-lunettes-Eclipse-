@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Rend le site correct sur téléphone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eclipse Store Algeria – Lunettes d’éclipse certifiées ISO 12312-2</title>
+  <meta name="description" content="Lunettes d’observation de l’éclipse solaire totale du 2 août 2027, certifiées ISO 12312-2, livrées en Algérie.">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Le fichier CSS contient tout le design -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <!-- Version téléphone : se charge après style.css -->
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+
+  <!-- 1. INTRODUCTION : la photo est le FOND de toute cette zone (voir .hero dans style.css) -->
+  <div class="hero">
+    <header class="container topbar">
+      <div class="logo">ECLIPSE STORE <em>ALGERIA</em></div>
+      <!-- Ce bouton est un lien vers la page de commande (commander.html) -->
+      <a class="btn btn-gold" href="commander.html" data-qty="1">Réserver mes lunettes</a>
+    </header>
+
+    <section class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">ÉCLIPSE SOLAIRE TOTALE · 2 AOÛT 2027</p>
+        <h1>Regardez l’éclipse <span>sans risque</span> pour vos yeux.</h1>
+        <p class="lead">Lunettes d’observation certifiées ISO 12312-2, livrées partout en Algérie. Vivez l’événement du siècle avec un équipement sûr, testé et vérifiable.</p>
+        <div class="actions">
+          <a class="btn btn-gold btn-big" href="commander.html" data-qty="1">Commander</a>
+          <a class="btn btn-outline btn-big" href="#offres">Voir les offres</a>
+          <a class="btn btn-outline btn-big" href="#securite">Comment observer</a>
+        </div>
+      </div>
+
+      <!-- MASCOTTE : mettez votre image du fennec (PNG sans fond) dans images/fennec.png.
+           Tant que le fichier n'existe pas, onerror retire la balise et la page reste propre. -->
+      <img class="mascot" src="images/fennec.png" alt="Le fennec d'Eclipse Store Algeria avec ses lunettes d'éclipse" onerror="this.remove()">
+    </section>
+
+  </div>
+
+  <!-- BANDE NOIRE : le modèle de lunettes (couleur dans style.css, variable --band) -->
+  <section class="band" aria-label="Le modèle de lunettes">
+    <div class="container band-inner">
+      <div class="band-text">
+        <p class="eyebrow">LE MODÈLE OFFICIEL</p>
+        <p class="band-title">The Great Algerian Eclipse</p>
+        <p class="band-sub">Édition du 2 août 2027 · design en anglais et en arabe</p>
+      </div>
+      <img src="images/lunettes.png" alt="Le modèle de lunettes The Great Algerian Eclipse">
+    </div>
+  </section>
+
+  <!-- 2. BANDEAU DE CONFIANCE -->
+  <section class="trust">
+    <div class="container trust-row">
+      <div><strong>ISO 12312-2</strong> · norme internationale</div>
+      <div><strong>Rapports d’essai</strong> · laboratoire accrédité</div>
+      <div><strong>Livraison</strong> · 58 wilayas</div>
+      <div><strong>Paiement</strong> · à la livraison</div>
+    </div>
+  </section>
+
+  <!-- 2 bis. INFORMATION + PETITE VIDÉO (autoplay : la vidéo doit être muette, "muted") -->
+  <section class="container section info">
+    <figure class="info-video">
+      <video src="images/eclipse.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Animation d'une éclipse solaire totale"></video>
+      <figcaption>Animation illustrative d’une éclipse totale</figcaption>
+    </figure>
+    <div class="info-text">
+      <p class="eyebrow">L’ÉVÉNEMENT</p>
+      <h2>Une éclipse totale le 2 août 2027</h2>
+      <p class="muted">Pendant une éclipse totale, la Lune passe devant le Soleil et le cache entièrement. Avant et après ce court moment, le Soleil reste en partie visible.</p>
+      <ul>
+        <li><strong>Phases partielles :</strong> lunettes homologuées obligatoires.</li>
+        <li><strong>Totalité :</strong> seulement dans la zone où l’éclipse est totale, et seulement pendant la totalité complète.</li>
+        <li><strong>Jamais</strong> avec de simples lunettes de soleil.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. SÉCURITÉ -->
+  <section id="securite" class="container section">
+    <h2>Pourquoi des lunettes certifiées ?</h2>
+    <p class="muted intro">Des lunettes de soleil ordinaires ne protègent pas la rétine. Regarder le Soleil sans filtre adapté peut causer des lésions oculaires graves et durables.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Norme ISO 12312-2</h3>
+        <p>Le seul repère reconnu pour l’observation directe du Soleil. Chaque paire porte le marquage et les consignes d’usage.</p>
+      </article>
+      <article class="card">
+        <h3>Avant chaque usage</h3>
+        <p>Vérifiez que les verres ne sont ni rayés ni percés. Le Soleil doit paraître doux et net, et rien d’autre ne doit être visible à travers.</p>
+      </article>
+      <article class="card">
+        <h3>Pendant l’éclipse</h3>
+        <p>Gardez-les sur le nez pendant toutes les phases partielles. Ne regardez jamais le Soleil à travers un appareil photo, des jumelles ou un télescope avec ces lunettes.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. NOTRE MODÈLE (image PNG sans fond) -->
+  <section id="lunettes" class="glow">
+    <div class="container center">
+      <p class="eyebrow">NOTRE MODÈLE</p>
+      <h2 class="big">The Great Algerian Eclipse</h2>
+      <p class="muted intro">Une paire aux couleurs de l’Algérie, pensée comme un souvenir de l’éclipse du 2 août 2027. Son design bilingue anglais et arabe en fait aussi un bel objet à collectionner.</p>
+      <img class="product" src="images/lunettes.png" alt="Nos lunettes The Great Algerian Eclipse, 2 août 2027">
+      <a class="btn btn-gold btn-big" href="#offres">Voir les offres</a>
+    </div>
+  </section>
+
+  <!-- 5. OFFRES : les prix sont écrits par le JavaScript (voir CONFIG dans script.js) -->
+  <section id="offres" class="offers">
+    <div class="container">
+      <h2>Nos offres</h2>
+      <p class="muted intro">Prix en dinars algériens, livraison en sus. Plus vous commandez, plus le prix par paire baisse.</p>
+      <div class="cards">
+        <article class="card offer">
+          <h3>Paire individuelle</h3>
+          <p class="price" data-price data-qty="1"></p>
+          <p class="muted">1 paire, notice d’utilisation incluse.</p>
+          <a class="btn btn-outline" href="commander.html?qty=1" data-qty="1">Commander</a>
+        </article>
+        <article class="card offer featured">
+          <h3>Pack famille</h3>
+          <p class="price" data-price data-qty="4"></p>
+          <p class="muted">4 paires pour toute la famille.</p>
+          <a class="btn btn-gold" href="commander.html?qty=4" data-qty="4">Commander</a>
+        </article>
+        <!-- Prix de gros et super gros : le JavaScript lit CONFIG.tiers et remplit prix, quantité et bouton -->
+        <article class="card offer">
+          <h3>Prix de gros</h3>
+          <p class="price" data-tier-price="1"></p>
+          <p class="muted" data-tier-note="1"></p>
+          <a class="btn btn-outline" href="commander.html" data-tier-qty="1">Commander</a>
+        </article>
+        <article class="card offer">
+          <h3>Prix super gros</h3>
+          <p class="price" data-tier-price="2"></p>
+          <p class="muted" data-tier-note="2"></p>
+          <a class="btn btn-outline" href="commander.html" data-tier-qty="2">Commander</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. APPEL FINAL -->
+  <section class="container center final">
+    <h2 class="big">Ne manquez pas le 2 août 2027.</h2>
+    <p class="muted intro">Les stocks partent vite à l’approche de l’éclipse. Réservez vos lunettes maintenant.</p>
+    <a class="btn btn-gold btn-big" href="commander.html" data-qty="1">Commander maintenant</a>
+  </section>
+
+  <footer>
+    Eclipse Store Algeria · [E-MAIL] · [VILLE]<br>
+    Ne regardez jamais le Soleil sans protection homologuée.
+  </footer>
+
+  <!-- Bouton collé en bas de l'écran, visible seulement sur téléphone -->
+  <a class="sticky-cta" href="commander.html" data-qty="1">Commander mes lunettes</a>
+
+  <!-- config.js d'abord (prix, wilayas), puis script.js -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

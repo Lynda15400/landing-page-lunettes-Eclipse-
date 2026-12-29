@@ -1,0 +1,209 @@
+/* ===== 1. PALETTE : changez les couleurs ici, tout le site change =====
+   Astuce : pour essayer une autre ambiance, ajoutez  class="theme-vert"  ou  class="theme-bleu"
+   sur la balise <body> dans index.html ET commander.html (voir plus bas). */
+:root {
+  --bg: #0B0F1A;  --bg-rgb: 11,15,26;          /* fond principal (le même en 2 écritures) */
+  --panel: #121829;                              /* fond des cartes */
+  --line: #2A3250;  --line-2: #8A92AA;           /* bordures */
+  --gold: #F2B84B;  --gold-2: #FFD98A;  --gold-rgb: 242,184,75;   /* couleur d'accent */
+  --text: #F3F1EA;  --soft: #D6DAE6;  --muted: #B8BFD0;  --muted-2: #9AA2B8;
+  --ink: #1B2A5C;   --paper: #FBF7EE;            /* page de commande (texte bleu nuit sur crème) */
+  --green: #0A7C42; --green-2: #0C9150;          /* bouton « Confirmer » */
+  --band: radial-gradient(ellipse at 50% 70%, rgba(var(--gold-rgb), .16), rgba(0,0,0,0) 62%), #000000;   /* bande du modèle (noire) */
+  color-scheme: dark;
+  --hero-img: url("images/people.webp");         /* photo de l'introduction (définie une seule fois) */
+  --sky-img: url("images/sky.svg");              /* ciel étoilé en fond du site */
+}
+/* Ambiance 2 : vert foncé (couleur du drapeau) + bouton rouge */
+body.theme-vert {
+  --bg: #06120C;  --bg-rgb: 6,18,12;  --panel: #0D2117;  --line: #1E4A33;  --line-2: #6E9C85;
+  --gold: #E9C46A;  --gold-2: #FFE8A3;  --gold-rgb: 233,196,106;
+  --soft: #D6E6DC;  --muted: #B4CBBE;  --muted-2: #8FA99B;  --ink: #0F3D2A;  --green: #C8102E;  --green-2: #E0233F;
+}
+/* Ambiance 3 : bleu nuit + orange */
+body.theme-bleu {
+  --bg: #050B1F;  --bg-rgb: 5,11,31;  --panel: #0C1736;  --line: #223470;  --line-2: #7F90C9;
+  --gold: #FF9F43;  --gold-2: #FFC58A;  --gold-rgb: 255,159,67;
+  --soft: #D5DCF3;  --muted: #B3BEE0;  --muted-2: #8F9BC4;  --ink: #0B1F5C;
+}
+
+/* ===== 2. BASE ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", Arial, sans-serif;
+  line-height: 1.5;
+}
+h1, h2, h3, p { margin: 0; }
+img { max-width: 100%; }
+
+/* Conteneur centré de 1200px */
+.container { max-width: 1200px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.eyebrow { color: var(--gold); font-weight: 500; letter-spacing: .14em; font-size: 14px; }
+.section { padding-top: 80px; padding-bottom: 80px; }
+h2 { font-size: 38px; margin-bottom: 12px; }
+h2.big { font-size: 48px; line-height: 1.1; margin-bottom: 0; }
+.intro { font-size: 18px; line-height: 1.6; max-width: 680px; margin-bottom: 40px; }
+.center .intro { margin-bottom: 0; }
+
+/* ===== 3. BOUTONS ===== */
+.btn {
+  display: inline-block; cursor: pointer; text-decoration: none;
+  font: inherit; font-weight: 700; padding: 12px 22px;
+  border-radius: 999px; border: 1px solid transparent;
+  transition: transform .15s, background .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-gold { background: linear-gradient(135deg, var(--gold-2), var(--gold) 60%); color: var(--bg); box-shadow: 0 8px 24px rgba(var(--gold-rgb), .28); }
+.btn-gold:hover { filter: brightness(1.06); box-shadow: 0 12px 32px rgba(var(--gold-rgb), .4); }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--line-2); font-weight: 500; }
+.btn-big { padding: 16px 30px; font-size: 17px; }
+.full { width: 100%; }
+
+/* ===== 4. INTRODUCTION : la photo en arrière-plan + dégradés sombres pour lire le texte ===== */
+.hero {
+  background-image:
+    linear-gradient(90deg, rgba(var(--bg-rgb),.94) 0%, rgba(var(--bg-rgb),.78) 45%, rgba(var(--bg-rgb),.35) 100%),
+    linear-gradient(180deg, rgba(var(--bg-rgb),.45) 0%, rgba(var(--bg-rgb),0) 40%, var(--bg) 100%),
+    var(--hero-img);
+  background-size: cover;
+  background-position: center right;
+}
+.topbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding-top: 24px; padding-bottom: 24px; }
+.logo { color: var(--text); text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: .02em; }
+.logo em { color: var(--gold); font-style: normal; }
+/* Texte à gauche, mascotte à droite (alignée en bas) */
+.hero-grid { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 72px; padding-bottom: 0; }
+.hero-text { flex: 1 1 480px; max-width: 640px; display: flex; flex-direction: column; gap: 28px; padding-bottom: 136px; }
+.hero h1 { font-size: 64px; line-height: 1.04; }
+.hero h1 span { color: var(--gold); }
+.lead { font-size: 20px; line-height: 1.6; color: var(--soft); }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.mascot { display: block; height: auto; width: auto; max-width: 100%; max-height: 560px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.5)); }
+
+/* Information + vidéo */
+.info { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.info-video { flex: 1 1 420px; margin: 0; }
+.info-video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 0 60px rgba(var(--gold-rgb),.15); background: #05070D; }
+.info-video figcaption { margin-top: 8px; font-size: 13px; color: var(--muted-2); }
+.info-text { flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px; }
+.info-text h2 { margin: 0; }
+.info-text ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--soft); line-height: 1.6; }
+.info-text li::marker { color: var(--gold); }
+.info-text strong { color: var(--text); }
+
+/* ===== 5. BANDEAU DE CONFIANCE ===== */
+.trust { background: var(--panel); padding: 40px 0; }
+.trust-row { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; color: var(--soft); }
+.trust strong { color: var(--gold); }
+
+/* ===== 6. CARTES (flex + wrap = s'adapte au téléphone) ===== */
+.cards { display: flex; flex-wrap: wrap; gap: 24px; }
+.card { flex: 1 1 260px; background: var(--panel); border-radius: 16px; padding: 28px; }
+.card h3 { font-size: 22px; color: var(--gold); margin-bottom: 10px; }
+.card p { line-height: 1.6; color: var(--soft); }
+
+/* ===== 7. NOTRE MODÈLE : lueur dorée derrière les lunettes ===== */
+.glow {
+  padding: 96px 0 104px;
+  background: radial-gradient(ellipse at 50% 58%, rgba(var(--gold-rgb),.20), rgba(var(--bg-rgb),0) 62%);
+}
+.product {
+  width: 100%; max-width: 1040px; height: auto; margin: 32px 0 16px;
+  filter: drop-shadow(0 24px 40px rgba(0,0,0,.6));   /* ombre qui suit la forme de l'image */
+}
+
+/* ===== 8. OFFRES ===== */
+.offers { background: var(--panel); padding: 80px 0; }
+.offer { background: transparent; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; padding: 32px; }
+.offer.featured { border: 2px solid var(--gold); }
+.offer h3 { color: var(--text); font-size: 20px; margin: 0; }
+.price { font-size: 34px; font-weight: 700; color: var(--gold); }
+.offer .btn { margin-top: auto; text-align: center; }
+
+.final { padding-top: 88px; padding-bottom: 88px; }
+footer { border-top: 1px solid var(--line); padding: 32px; text-align: center; color: var(--muted-2); font-size: 14px; line-height: 1.6; }
+
+/* ===== 9. FORMULAIRE : style clair + colonne sombre (palette crème / bleu nuit / vert) ===== */
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: var(--green-2); }
+
+.order-page { padding: 8px 16px 72px; }
+.order-card {
+  width: min(940px, 100%); margin: 0 auto; overflow: hidden;
+  border-radius: 24px; background: var(--paper); color: var(--ink);
+  box-shadow: 0 40px 120px rgba(0,0,0,.6);
+}
+.order-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.order-layout > * { min-width: 0; }   /* évite que les champs dépassent de la carte sur téléphone */
+
+/* colonne de gauche (sombre) */
+.order-aside {
+  background: linear-gradient(170deg, var(--ink) 0%, #0B0F1A 100%); color: var(--text);
+  padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+}
+.aside-logo { width: 96px; height: auto; }
+.aside-brand { font-weight: 700; letter-spacing: .04em; }
+.aside-brand em { color: var(--gold); font-style: normal; }
+.aside-glasses { width: 100%; height: auto; margin: 6px 0 10px; filter: drop-shadow(0 10px 20px rgba(0,0,0,.5)); }
+.order-aside .small { color: var(--muted); margin-top: auto; }
+
+.summary { width: 100%; margin: 0; padding: 14px; background: rgba(255,255,255,.07); border-radius: 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 14px; }
+.summary div { display: flex; justify-content: space-between; gap: 12px; }
+.summary dt { color: var(--muted); }
+.summary dd { margin: 0; font-weight: 500; text-align: right; }
+.summary .total { border-top: 1px solid rgba(255,255,255,.2); padding-top: 10px; font-size: 20px; }
+.summary .total dd { color: var(--gold); font-weight: 700; }
+
+/* colonne de droite (claire) */
+.order-main { padding: 28px 32px; }
+.order-main form { display: flex; flex-direction: column; gap: 16px; }
+.order-main form[hidden] { display: none; }   /* sans cette ligne, display:flex annule l'attribut hidden */
+.order-main h1, .order-main h2 { margin: 0; font-size: 28px; color: var(--ink); }
+.order-main label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #4A5575; }
+.order-main input, .order-main select, .order-main textarea {
+  width: 100%; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: #fff;
+  border: 1.5px solid #D9D2C0; border-radius: 12px; padding: 12px;
+}
+.order-main input:focus, .order-main select:focus, .order-main textarea:focus { outline: 3px solid rgba(10,124,66,.3); border-color: var(--green); }
+.row { display: flex; gap: 12px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* piège anti-spam */
+.error { color: #B3261E; font-weight: 500; margin: 0; }
+.test-note { background: #FFF3CD; color: #664D03; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+.sticky-cta { display: none; }
+.row label { flex: 1; min-width: 0; }
+#order-done { display: flex; flex-direction: column; gap: 16px; }
+#order-done[hidden] { display: none; }
+#order-done p { color: #4A5575; }
+
+/* ===== 11. EMBELLISSEMENTS : même style, plus de relief ===== */
+/* Ciel étoilé fixe derrière tout le site (image : images/sky.svg) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--sky-img) center / cover no-repeat; opacity: .85;
+}
+h2 { letter-spacing: -.01em; }
+.eyebrow::before { content: ""; display: inline-block; width: 28px; height: 2px; background: var(--gold); vertical-align: middle; margin-right: 12px; }
+.center .eyebrow::after { content: ""; display: inline-block; width: 28px; height: 2px; background: var(--gold); vertical-align: middle; margin-left: 12px; }
+
+/* Bande noire : le modèle de lunettes */
+.band { background: var(--band); color: var(--text); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 36px 0; }
+.band-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px 56px; }
+.band-title { font-size: 30px; font-weight: 700; line-height: 1.15; margin: 6px 0; }
+.band-sub { color: var(--muted); }
+.band img { width: min(720px, 100%); height: auto; filter: drop-shadow(0 14px 28px rgba(0,0,0,.7)); }
+
+/* Barre de confiance avec un léger reflet doré */
+.trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), .1), var(--panel) 35%, var(--panel) 65%, rgba(var(--gold-rgb), .1)); }
+
+/* Cartes : léger dégradé, et elles se soulèvent au survol */
+.card { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0)), var(--panel); border: 1px solid var(--line); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-4px); border-color: rgba(var(--gold-rgb), .6); box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.offer.featured { box-shadow: 0 0 0 1px rgba(var(--gold-rgb), .5), 0 18px 50px rgba(var(--gold-rgb), .12); }
